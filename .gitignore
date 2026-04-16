@@ -1,0 +1,34 @@
+# dependencies
+**/node_modules/
+
+# next.js
+**/.next/
+**/out/
+
+# env
+**/.env
+**/.env.local
+**/.env.*.local
+
+# platformio / esp32 firmware
+firmware/.pio/
+firmware/.vscode/
+firmware/.pioenvs/
+firmware/.piolibdeps/
+
+# prisma local artifacts
+dashboard/prisma/*.db
+dashboard/prisma/*.db-journal
+
+# misc
+**/.DS_Store
+**/*.log
+**/coverage/
+**/.turbo/
+**/dist/
+**/build/
+
+# editor
+.vscode/
+.idea/
+*.swp

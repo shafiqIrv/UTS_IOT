@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            Int            @id @default(autoincrement())
+  nTarget       Int            @map("n_target")
+  tIntervalS    Int            @default(4) @map("t_interval_s")
+  startedAt     DateTime       @default(now()) @map("started_at")
+  finishedAt    DateTime?      @map("finished_at")
+  avgLatencyMs  Decimal?       @map("avg_latency_ms")
+  status        String         @default("running")
+  transmissions Transmission[]
+
+  @@map("sessions")
+}
+
+model Transmission {
+  id           Int     @id @default(autoincrement())
+  sessionId    Int     @map("session_id")
+  seq          Int
+  espSentMs    BigInt  @map("esp_sent_ms")
+  serverRecvMs BigInt  @map("server_recv_ms")
+  latencyMs    Int     @map("latency_ms")
+  imageName    String? @map("image_name")
+  imageBytes   Bytes?  @map("image_bytes")
+  session      Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, seq])
+  @@map("transmissions")
+}

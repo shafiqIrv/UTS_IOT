@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --chalkboard: #0f1412;
+  --chalkboard-alt: #1a2220;
+  --chalk: #f4f1e8;
+  --chalk-dim: #a8a29e;
+  --chalk-faint: #57524e;
+}
+
+@theme inline {
+  --color-background: var(--chalkboard);
+  --color-foreground: var(--chalk);
+  --color-chalk: var(--chalk);
+  --color-chalk-dim: var(--chalk-dim);
+  --color-chalk-faint: var(--chalk-faint);
+  --color-chalkboard: var(--chalkboard);
+  --color-chalkboard-alt: var(--chalkboard-alt);
+  --font-chalk: var(--font-chalk), "Caveat", cursive;
+  --font-sans: var(--font-chalk), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--chalkboard);
+  color: var(--chalk);
+  font-family: var(--font-chalk), "Caveat", cursive;
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.025) 0,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(255, 255, 255, 0.02) 0,
+      transparent 40%
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractionalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* chalk drawn border helper */
+.chalk-border {
+  border: 1.5px dashed var(--chalk);
+  border-radius: 2px;
+}
+
+.chalk-border-solid {
+  border: 1.5px solid var(--chalk);
+  border-radius: 2px;
+}
+
+/* subtle glow for emphasis */
+.chalk-glow {
+  text-shadow:
+    0 0 1px rgba(244, 241, 232, 0.6),
+    0 0 8px rgba(244, 241, 232, 0.15);
+}
+
+/* "erased" look */
+.chalk-erase {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 241, 232, 0.04) 0%,
+    rgba(244, 241, 232, 0.08) 100%
+  );
+}
+
+/* button press */
+.chalk-btn {
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    background 0.2s ease;
+}
+.chalk-btn:hover:not(:disabled) {
+  background: rgba(244, 241, 232, 0.08);
+}
+.chalk-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.chalk-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--chalk);
+  color: var(--chalkboard);
+}
